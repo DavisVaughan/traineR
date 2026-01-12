@@ -164,11 +164,11 @@ categorical.predictive.power <- function(data, predict.variable, variable.to.com
     }
 
     suppressWarnings(datos2 <- data |>
-      dplyr::group_by_(variable.to.compare, predict.variable) |>
+      dplyr::group_by(dplyr::pick(dplyr::all_of(c(variable.to.compare, predict.variable)))) |>
       dplyr::summarise(count = n()))
 
     if(variable.to.compare != predict.variable){
-      suppressWarnings(datos2 <-   datos2 |> dplyr::group_by_(variable.to.compare))
+      suppressWarnings(datos2 <-   datos2 |> dplyr::group_by(dplyr::pick(dplyr::all_of(variable.to.compare))))
     }
     datos2 <- datos2 |> dplyr::mutate(prop = round(count/sum(count),4))
 
